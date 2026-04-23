@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Storyboarding with AI — MEd Capstone Project</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Share+Tech+Mono&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Starfield canvas background -->
+  <canvas id="starfield"></canvas>
+
+  <!-- Scanline overlay -->
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- Grid overlay -->
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo-block">
+        <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="24,4 44,36 4,36" stroke="url(#logoGrad)" stroke-width="2" fill="none"/>
+          <circle cx="24" cy="24" r="8" stroke="url(#logoGrad)" stroke-width="1.5" fill="none"/>
+          <line x1="24" y1="4" x2="24" y2="16" stroke="#00d4ff" stroke-width="1.5"/>
+          <line x1="44" y1="36" x2="33" y2="30" stroke="#00d4ff" stroke-width="1.5"/>
+          <line x1="4" y1="36" x2="15" y2="30" stroke="#00d4ff" stroke-width="1.5"/>
+          <circle cx="24" cy="24" r="3" fill="#00d4ff"/>
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#00d4ff"/>
+              <stop offset="100%" stop-color="#7b2fff"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="logo-text">
+          <span class="title-main">Storyboarding with AI</span>
+          <span class="title-sub">MEd Capstone Project · HKU STEM Emerging Tech Workshop</span>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="counter-badge">
+          <span class="counter-num" id="imageCount">100</span>
+          <span class="counter-label">AI Images</span>
+        </span>
+        <button class="btn-download-all" id="downloadAllBtn" aria-label="Download all images">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download All
+        </button>
+      </div>
+    </div>
+    <div class="header-line" aria-hidden="true"></div>
+  </header>
+
+  <!-- Intro block -->
+  <section class="intro-section">
+    <p class="intro-text">Students reimagined <em>The Three Little Pigs</em> as a sci-fi space epic — then brought their storyboards to life using AI image generation. Hover over any image to explore the prompt behind it.</p>
+
+  </section>
+
+  <!-- Floating gallery canvas area -->
+  <main class="gallery-stage" id="galleryStage" role="main" aria-label="Floating image gallery">
+    <!-- Images injected by JS -->
+  </main>
+
+  <!-- Lightbox overlay -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image detail" hidden>
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-panel">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="lightbox-img-wrap">
+        <img id="lightboxImg" src="" alt="" />
+        <div class="lightbox-corner tl"></div>
+        <div class="lightbox-corner tr"></div>
+        <div class="lightbox-corner bl"></div>
+        <div class="lightbox-corner br"></div>
+      </div>
+      <div class="lightbox-info">
+        <div class="lightbox-index" id="lightboxIndex"></div>
+        <p class="lightbox-prompt" id="lightboxPrompt"></p>
+        <button class="btn-download-single" id="downloadSingleBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download Image
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tooltip that follows hover (desktop) -->
+  <div class="hover-tooltip" id="hoverTooltip" aria-hidden="true">
+    <span class="tooltip-label">Prompt</span>
+    <span class="tooltip-text" id="tooltipText"></span>
+  </div>
+
+  <footer class="site-footer">
+    <span>HKU Faculty of Education</span>
+    <span class="footer-sep">·</span>
+    <span>Storyboarding with AI — MEd Capstone Project</span>
+  </footer>
+
+  <script src="gallery.js"></script>
+</body>
+</html>
